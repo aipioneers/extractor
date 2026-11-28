@@ -1,0 +1,34 @@
+RECHNUNG
+
+Stadtwerke Musterstadt GmbH
+Hauptstraße 12
+80331 München
+USt-IdNr.: DE123456789
+
+An:
+Schreinerei Müller & Söhne
+Hofweg 4
+80799 München
+
+Rechnungsnummer:   RE-2026-04-0871
+Rechnungsdatum:    08.04.2026
+Leistungszeitraum: 01.03.2026 – 31.03.2026
+Zahlungsziel:      30 Tage netto
+
+─────────────────────────────────────────────────────────────
+Pos  Beschreibung                            Menge   Einzelpreis    Gesamt
+─────────────────────────────────────────────────────────────
+1    Stromlieferung Gewerbe (kWh)            4.250    0,2840 €    1.207,00 €
+2    Netznutzung Mittelspannung              1 Pauschal             82,50 €
+3    Grundgebühr Lastgangzähler              1 Monat               18,00 €
+─────────────────────────────────────────────────────────────
+
+Netto:                                                          1.307,50 €
+Umsatzsteuer 19 %:                                                248,43 €
+─────────────────────────────────────────────────────────────
+Gesamtbetrag:                                                   1.555,93 €
+
+Zahlbar bis: 08.05.2026
+Bankverbindung: Stadtsparkasse München, IBAN DE12 7015 0000 0123 4567 89
+
+Bei Rückfragen: rechnung@stadtwerke-musterstadt.de · +49 89 1234-5678

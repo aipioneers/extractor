@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI Pioneers — Document Extractor</title>
+  <style>
+    :root {
+      --anthracite: #1d1d1f; --silver: #f5f5f7; --silver-strong: #e5e5ea;
+      --text: #1d1d1f; --muted: #6e6e73; --accent: #0071e3; --ok: #1d6f42; --err: #b8252f;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 15px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif; color: var(--text); background: #fff; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    h1 { font-size: clamp(1.75rem, 3vw, 2.5rem); letter-spacing: -.02em; margin: 0 0 .25rem; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .1em; font-size: .75rem; font-weight: 600; color: var(--muted); margin: 0 0 .25rem; }
+    .lede { color: var(--muted); margin: 0 0 1.5rem; }
+    .grid { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    fieldset { border: 1px solid var(--silver-strong); border-radius: var(--radius); padding: 1rem; margin: 0; background: #fff; }
+    legend { padding: 0 .5rem; font-weight: 600; font-size: .8125rem; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
+    input[type="file"], textarea, select {
+      font: inherit; padding: .625rem .75rem; border: 1px solid var(--silver-strong);
+      border-radius: 8px; background: #fff; color: var(--text); width: 100%;
+    }
+    textarea { font-family: "SF Mono", ui-monospace, monospace; font-size: 13px; min-height: 240px; resize: vertical; }
+    textarea:focus, input:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0,113,227,.15); }
+    button {
+      font: inherit; font-weight: 600; padding: .75rem 1.5rem; border-radius: 8px;
+      border: none; background: var(--anthracite); color: #fff; cursor: pointer;
+      transition: background 150ms ease, transform 150ms ease;
+    }
+    button:hover:not(:disabled) { background: var(--accent); }
+    button:active:not(:disabled) { transform: translateY(1px); }
+    button:disabled { opacity: .55; cursor: progress; }
+    .actions { display: flex; gap: .75rem; align-items: center; margin: 1rem 0 1.5rem; flex-wrap: wrap; }
+    .status { font-size: .875rem; color: var(--muted); }
+    .status.ok { color: var(--ok); }
+    .status.err { color: var(--err); }
+    .panel { padding: 1rem; border: 1px solid var(--silver-strong); border-radius: var(--radius); background: var(--silver); min-height: 200px; }
+    .panel pre { margin: 0; font-family: "SF Mono", ui-monospace, monospace; font-size: 13px; white-space: pre-wrap; word-break: break-word; }
+    .panel .md h2 { font-size: 1.125rem; margin: .75rem 0 .25rem; }
+    .panel .md h3 { font-size: 1rem; margin: .75rem 0 .25rem; }
+    .panel .md ul { padding-left: 1.25rem; margin: .25rem 0; }
+    .examples { font-size: .8125rem; color: var(--muted); margin-top: .5rem; }
+    .examples button { background: none; color: var(--accent); padding: 0; font-weight: 500; text-decoration: underline; border: none; cursor: pointer; font-size: inherit; }
+    .examples button + button { margin-left: .75rem; }
+    details { font-size: .8125rem; color: var(--muted); margin-top: .5rem; }
+    details summary { cursor: pointer; }
+    .mode-toggle { display: inline-flex; padding: 3px; background: var(--silver); border: 1px solid var(--silver-strong); border-radius: 999px; margin-bottom: .75rem; font-size: .8125rem; }
+    .mode-btn { background: none; border: none; padding: .35rem .9rem; font: inherit; font-size: inherit; font-weight: 600; color: var(--muted); cursor: pointer; border-radius: 999px; min-width: 4.5rem; }
+    .mode-btn.is-active { background: #fff; color: var(--anthracite); box-shadow: 0 1px 3px rgba(0,0,0,.08), 0 0 0 1px var(--silver-strong) inset; }
+    .mode-btn:hover:not(.is-active) { color: var(--anthracite); }
+    .mode-view[hidden] { display: none; }
+    .editor-hint { margin-top: .75rem; }
+
+    .schema-field { display: grid; grid-template-columns: 1.4fr 1fr auto auto; gap: .5rem; align-items: center; padding: .5rem; background: var(--silver); border-radius: 8px; margin-bottom: .375rem; }
+    .schema-field input[type="text"], .schema-field select { padding: .375rem .5rem; font-size: .875rem; }
+    .schema-field .req-toggle { display: inline-flex; gap: .25rem; align-items: center; font-size: .75rem; color: var(--muted); white-space: nowrap; cursor: pointer; }
+    .schema-field .req-toggle input { accent-color: var(--accent); }
+    .schema-field .remove { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 1.1rem; padding: 0 .25rem; line-height: 1; }
+    .schema-field .remove:hover { color: var(--err); }
+    .schema-field .full { grid-column: 1 / -1; }
+    .schema-field .full input { width: 100%; padding: .375rem .5rem; font-size: .8125rem; color: var(--muted); }
+
+    .add-field-btn { background: #fff; color: var(--anthracite); border: 1px dashed var(--silver-strong); padding: .5rem 1rem; border-radius: 8px; cursor: pointer; font: inherit; font-size: .875rem; font-weight: 600; }
+    .add-field-btn:hover { border-style: solid; border-color: var(--accent); color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="eyebrow">AI Pioneers · Document Intelligence</p>
+    <h1>Strukturierte Daten aus Dokumenten</h1>
+    <p class="lede">PDF oder Text hochladen, JSON-Schema einsetzen — Ergebnis als JSON und Markdown. Läuft auf eigener EU-Infrastruktur.</p>
+
+    <form id="form" class="grid">
+      <fieldset>
+        <legend>Dokument</legend>
+        <input type="file" name="file" accept=".pdf,.txt,.md,.markdown,.csv,.json,.html,.htm,.xml" required>
+        <p class="examples">PDF, TXT, MD, CSV, JSON, HTML, XML.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>JSON-Schema</legend>
+        <div class="mode-toggle" role="tablist">
+          <button type="button" class="mode-btn is-active" data-mode="editor" role="tab" aria-selected="true">Editor</button>
+          <button type="button" class="mode-btn" data-mode="raw" role="tab" aria-selected="false">Raw</button>
+        </div>
+
+        <div class="mode-view" data-mode-view="editor">
+          <div id="schema-fields"></div>
+          <button type="button" id="add-field" class="add-field-btn">+ Feld hinzufügen</button>
+          <p class="examples editor-hint">Verschachtelte Objekte/Arrays bitte in <em>Raw</em> bearbeiten.</p>
+        </div>
+
+        <div class="mode-view" data-mode-view="raw" hidden>
+          <textarea name="schema" required spellcheck="false" placeholder='{"type":"object","properties":{"title":{"type":"string"}}}'></textarea>
+        </div>
+
+        <p class="examples">
+          Beispiele laden:
+          <button type="button" data-example="invoice">Rechnung</button>
+          <button type="button" data-example="contract">Vertrag</button>
+          <button type="button" data-example="cv">Lebenslauf</button>
+        </p>
+      </fieldset>
+    </form>
+
+    <div class="actions">
+      <button id="run">Extrahieren</button>
+      <span class="status" id="status"></span>
+    </div>
+
+    <div class="grid">
+      <fieldset>
+        <legend>JSON</legend>
+        <div class="panel"><pre id="out-json">—</pre></div>
+        <details><summary>Roh-Antwort kopieren</summary>
+          <button type="button" id="copy-json">In Zwischenablage</button>
+        </details>
+      </fieldset>
+      <fieldset>
+        <legend>Markdown</legend>
+        <div class="panel"><pre id="out-md">—</pre></div>
+        <details><summary>Markdown kopieren</summary>
+          <button type="button" id="copy-md">In Zwischenablage</button>
+        </details>
+      </fieldset>
+    </div>
+  </div>
+
+<script>
+const EXAMPLES = {
+  invoice: {
+    type: "object",
+    properties: {
+      invoice_number: { type: "string" },
+      issued_at: { type: "string", description: "ISO 8601 date" },
+      vendor: { type: "object", properties: { name: { type: "string" }, vat_id: { type: ["string", "null"] } } },
+      customer: { type: "object", properties: { name: { type: "string" } } },
+      currency: { type: "string" },
+      total_net: { type: "number" },
+      total_gross: { type: "number" },
+      line_items: { type: "array", items: { type: "object", properties: { description: { type: "string" }, qty: { type: "number" }, unit_price: { type: "number" } }, required: ["description", "qty", "unit_price"] } }
+    },
+    required: ["invoice_number", "issued_at", "vendor", "currency", "total_gross"]
+  },
+  contract: {
+    type: "object",
+    properties: {
+      title: { type: "string" },
+      parties: { type: "array", items: { type: "object", properties: { name: { type: "string" }, role: { type: "string" } } } },
+      effective_date: { type: "string" },
+      term_months: { type: ["integer", "null"] },
+      auto_renewal: { type: "boolean" },
+      notice_period_days: { type: ["integer", "null"] },
+      key_obligations: { type: "array", items: { type: "string" } },
+      jurisdiction: { type: ["string", "null"] }
+    },
+    required: ["title", "parties", "effective_date"]
+  },
+  cv: {
+    type: "object",
+    properties: {
+      name: { type: "string" },
+      headline: { type: ["string", "null"] },
+      contact: { type: "object", properties: { email: { type: ["string", "null"] }, location: { type: ["string", "null"] } } },
+      experience: { type: "array", items: { type: "object", properties: { company: { type: "string" }, role: { type: "string" }, from: { type: "string" }, to: { type: ["string", "null"] }, summary: { type: ["string", "null"] } } } },
+      education: { type: "array", items: { type: "object", properties: { institution: { type: "string" }, degree: { type: "string" }, year: { type: ["integer", "null"] } } } },
+      skills: { type: "array", items: { type: "string" } }
+    },
+    required: ["name", "experience"]
+  }
+};
+
+const schemaEl = document.querySelector('textarea[name="schema"]');
+const fieldsEl = document.getElementById('schema-fields');
+const SCALAR_TYPES = ['string', 'number', 'integer', 'boolean'];
+const ALL_TYPES = [...SCALAR_TYPES, 'array', 'object'];
+
+// ── Editor ↔ Raw sync ─────────────────────────────────────────────────
+// Editor handles top-level properties (name/type/required/description).
+// Nested objects/arrays survive the round-trip as opaque JSON in the raw view.
+
+function rowHtml(name = '', type = 'string', required = false, description = '') {
+  const types = ALL_TYPES.map(t => `<option value="${t}"${t === type ? ' selected' : ''}>${t}</option>`).join('');
+  return `<div class="schema-field">
+    <input type="text" placeholder="feldname" value="${escAttr(name)}" data-key="name">
+    <select data-key="type">${types}</select>
+    <label class="req-toggle"><input type="checkbox" data-key="required"${required ? ' checked' : ''}> required</label>
+    <button type="button" class="remove" title="Feld entfernen" aria-label="Feld entfernen">×</button>
+    <span class="full"><input type="text" placeholder="Beschreibung (optional)" value="${escAttr(description)}" data-key="description"></span>
+  </div>`;
+}
+function escAttr(s) { return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+
+function editorToSchema() {
+  // Preserve unknown top-level keys + nested originals if user edited raw
+  let base = { type: 'object', properties: {}, required: [] };
+  try {
+    const parsed = JSON.parse(schemaEl.value || '{}');
+    if (parsed && typeof parsed === 'object') {
+      // keep everything except properties/required (we own those from the editor)
+      base = { ...parsed, type: parsed.type || 'object', properties: {}, required: [] };
+    }
+  } catch {}
+
+  fieldsEl.querySelectorAll('.schema-field').forEach(row => {
+    const name = row.querySelector('[data-key="name"]').value.trim();
+    if (!name) return;
+    const type = row.querySelector('[data-key="type"]').value;
+    const description = row.querySelector('[data-key="description"]').value.trim();
+    const required = row.querySelector('[data-key="required"]').checked;
+    const prop = { type };
+    if (description) prop.description = description;
+    if (type === 'array') prop.items = { type: 'string' };  // sensible default; refine in raw
+    if (type === 'object') prop.properties = {};
+    base.properties[name] = prop;
+    if (required) base.required.push(name);
+  });
+  if (base.required.length === 0) delete base.required;
+  return base;
+}
+
+function syncEditorToRaw() {
+  const schema = editorToSchema();
+  schemaEl.value = JSON.stringify(schema, null, 2);
+}
+
+function rawToEditor() {
+  fieldsEl.innerHTML = '';
+  let parsed;
+  try { parsed = JSON.parse(schemaEl.value || '{}'); } catch { return; }
+  const props = (parsed && parsed.properties) || {};
+  const required = new Set(Array.isArray(parsed.required) ? parsed.required : []);
+  Object.entries(props).forEach(([name, prop]) => {
+    const type = Array.isArray(prop.type) ? prop.type.find(t => t !== 'null') || 'string' : (prop.type || 'string');
+    fieldsEl.insertAdjacentHTML('beforeend', rowHtml(name, type, required.has(name), prop.description || ''));
+  });
+}
+
+function addField() {
+  fieldsEl.insertAdjacentHTML('beforeend', rowHtml());
+  syncEditorToRaw();
+}
+
+fieldsEl.addEventListener('input', syncEditorToRaw);
+fieldsEl.addEventListener('change', syncEditorToRaw);
+fieldsEl.addEventListener('click', e => {
+  if (e.target.classList.contains('remove')) {
+    e.target.closest('.schema-field').remove();
+    syncEditorToRaw();
+  }
+});
+document.getElementById('add-field').addEventListener('click', addField);
+
+// Mode toggle
+document.querySelectorAll('.mode-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const mode = btn.dataset.mode;
+    document.querySelectorAll('.mode-btn').forEach(b => {
+      const active = b.dataset.mode === mode;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-selected', active);
+    });
+    document.querySelectorAll('.mode-view').forEach(v => {
+      v.hidden = v.dataset.modeView !== mode;
+    });
+    if (mode === 'editor') rawToEditor();  // re-parse raw into editor on entry
+  });
+});
+
+// Example buttons fill raw AND rebuild editor
+document.querySelectorAll('[data-example]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    schemaEl.value = JSON.stringify(EXAMPLES[btn.dataset.example], null, 2);
+    rawToEditor();
+  });
+});
+
+// Start with one empty field in editor view
+addField();
+
+const form = document.getElementById('form');
+const runBtn = document.getElementById('run');
+const statusEl = document.getElementById('status');
+const outJson = document.getElementById('out-json');
+const outMd = document.getElementById('out-md');
+
+function setStatus(msg, kind) { statusEl.textContent = msg || ''; statusEl.className = 'status' + (kind ? ' ' + kind : ''); }
+
+runBtn.addEventListener('click', async () => {
+  const fileEl = form.querySelector('input[type="file"]');
+  if (!fileEl.files[0]) { setStatus('Bitte eine Datei wählen.', 'err'); return; }
+  if (!schemaEl.value.trim()) { setStatus('JSON-Schema fehlt.', 'err'); return; }
+  try { JSON.parse(schemaEl.value); } catch (e) { setStatus('Schema ist kein gültiges JSON: ' + e.message, 'err'); return; }
+
+  runBtn.disabled = true; setStatus('Extrahiere — kann 5–30 Sekunden dauern …');
+  outJson.textContent = '…'; outMd.textContent = '…';
+
+  const fd = new FormData();
+  fd.append('file', fileEl.files[0]);
+  fd.append('schema', schemaEl.value);
+  try {
+    const r = await fetch('/extract', { method: 'POST', body: fd });
+    const body = await r.json();
+    if (!r.ok) {
+      setStatus('Fehler: ' + (body.detail || r.statusText), 'err');
+      outJson.textContent = JSON.stringify(body, null, 2); outMd.textContent = '—';
+    } else {
+      outJson.textContent = JSON.stringify(body.json, null, 2);
+      outMd.innerHTML = '<div class="md">' + renderMd(body.markdown) + '</div>';
+      setStatus(`Fertig · ${body.meta.text_chars} Zeichen verarbeitet · Model ${body.meta.model}` + (body.meta.truncated ? ' (Dokument gekürzt)' : ''), 'ok');
+    }
+  } catch (e) {
+    setStatus('Netzwerk-/Server-Fehler: ' + e.message, 'err');
+  } finally {
+    runBtn.disabled = false;
+  }
+});
+
+// minimal markdown renderer for our subset: h2/h3, lists, bold inline
+function renderMd(src) {
+  const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  return esc(src)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/^(#{2,6})\s+(.*)$/gm, (_, h, t) => `<h${h.length}>${t}</h${h.length}>`)
+    .replace(/^- (.*)$/gm, '<li>$1</li>')
+    .replace(/(<li>.*<\/li>\n?)+/g, m => '<ul>' + m + '</ul>')
+    .replace(/\n/g, '<br>');
+}
+
+document.getElementById('copy-json').addEventListener('click', () => navigator.clipboard.writeText(outJson.textContent));
+document.getElementById('copy-md').addEventListener('click', () => navigator.clipboard.writeText(outMd.textContent));
+</script>
+</body>
+</html>

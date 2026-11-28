@@ -1,0 +1,31 @@
+KONTOAUSZUG
+
+Kontoinhaber:    Tobias Oberrauch
+IBAN:            DE89 3704 0044 0532 0130 00
+Bank:            Commerzbank AG, Filiale Nürnberg
+BIC:             COBADEFFXXX
+Auszugsnummer:   04/2026
+Zeitraum:        01.04.2026 – 30.04.2026
+
+Anfangssaldo:    +12.481,23 €
+
+────────────────────────────────────────────────────────────────────────
+Datum       Buchungstext                                    Betrag (€)
+────────────────────────────────────────────────────────────────────────
+03.04.2026  GUTSCHRIFT Honorar audius SE                   +8.500,00
+05.04.2026  LASTSCHRIFT Stadtwerke Nürnberg Strom            -187,42
+07.04.2026  ÜBERWEISUNG Miete Büro Nürnberg                -1.450,00
+08.04.2026  KARTE Hetzner Online GmbH                         -84,99
+10.04.2026  GUTSCHRIFT Schreyer GmbH RE-2026-04-009         +5.000,00
+12.04.2026  ÜBERWEISUNG Lohnsteuer Q1 2026                  -3.218,40
+15.04.2026  KARTE Restaurant Heilig-Geist-Spital              -42,80
+18.04.2026  GUTSCHRIFT Stiftung Mittelstand Vorlesungshonorar +1.200,00
+22.04.2026  ÜBERWEISUNG Krankenkasse TK April                 -812,30
+25.04.2026  KARTE OpenAI API Subscription                     -120,00
+28.04.2026  ÜBERWEISUNG Steuerberatung Quartal               -650,00
+────────────────────────────────────────────────────────────────────────
+
+Endsaldo:        +20.615,32 €
+
+Gesamt Eingänge:  +14.700,00 €
+Gesamt Ausgänge:   -6.565,91 €

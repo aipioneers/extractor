@@ -1,0 +1,51 @@
+ANGEBOT
+
+audius SE
+Karl-Bröger-Straße 6, 90459 Nürnberg
+USt-IdNr.: DE298765432
+
+Angebotsnummer:    AN-2026-061-018
+Datum:             10.06.2026
+Gültig bis:        10.07.2026
+
+Empfänger:
+  Sparkasse Mittelfranken-Süd
+  IT-Abteilung — Herr Dr. Florian Hauser
+  Bahnhofstraße 14, 91126 Schwabach
+
+
+Sehr geehrter Herr Dr. Hauser,
+
+vielen Dank für Ihre Anfrage zum Aufbau eines RAG-gestützten Wissensassistenten
+für die interne Beratungsdokumentation. Wir freuen uns, Ihnen folgendes
+Festpreisangebot zu unterbreiten:
+
+────────────────────────────────────────────────────────────────────────
+Leistung                                                      Festpreis
+────────────────────────────────────────────────────────────────────────
+1) Discovery-Workshop (2 Tage, 4 Teilnehmer:innen)              4.500 €
+2) Architektur-Design + Sicherheits-Konzept                     8.200 €
+3) Implementierung Pilot (3 Fachbereiche, 1.200 Dokumente)     38.000 €
+4) Schulung Anwender:innen (1/2-Tag, max. 25 Personen)          2.800 €
+5) 90-Tage Hypercare nach Go-Live                               9.500 €
+────────────────────────────────────────────────────────────────────────
+Gesamt netto                                                  63.000 €
+zzgl. 19 % USt                                                11.970 €
+────────────────────────────────────────────────────────────────────────
+GESAMT BRUTTO                                                 74.970 €
+────────────────────────────────────────────────────────────────────────
+
+Zahlungsbedingungen:
+  30 % bei Auftragsannahme — 40 % nach Pilot-Abnahme — 30 % nach Hypercare-Ende
+
+Liefer-/Projektzeit:
+  Kick-off binnen 2 Wochen nach Auftragserteilung
+  Pilot-Go-Live: 10 Wochen nach Kick-off
+
+Optional (separat zu beauftragen):
+  Rollout auf weitere Fachbereiche:   ca. 12.000 € pro Fachbereich
+  Monatliche Subscription „Companion": 2.800 € / Monat (12-Monats-Bindung)
+
+Mit freundlichen Grüßen
+Tobias Oberrauch
+audius SE · tobias.oberrauch@audius.de · +49 911 123456-789

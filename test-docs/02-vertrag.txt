@@ -1,0 +1,50 @@
+DIENSTLEISTUNGSVERTRAG
+
+zwischen
+
+  audius SE (Auftragnehmerin)
+  Karl-Bröger-Straße 6, 90459 Nürnberg
+  Handelsregister: HRB 12345, Amtsgericht Nürnberg
+  vertreten durch den Vorstand Tobias Oberrauch
+
+und
+
+  Maschinenfabrik Schreyer GmbH (Auftraggeberin)
+  Industriestraße 41, 73525 Schwäbisch Gmünd
+  vertreten durch die Geschäftsführerin Dr. Petra Mayer
+
+
+§ 1 Vertragsgegenstand
+Die Auftragnehmerin erbringt KI-Beratungs- und Implementierungsleistungen
+zur Einführung eines Predictive-Maintenance-Agenten für die CNC-Fertigung
+der Auftraggeberin.
+
+§ 2 Vertragsbeginn und Laufzeit
+Der Vertrag tritt am 01.07.2026 in Kraft. Die initiale Laufzeit beträgt
+12 Monate. Er verlängert sich automatisch um jeweils 12 Monate, sofern
+nicht mit einer Frist von 3 Monaten zum Laufzeitende gekündigt wird.
+
+§ 3 Vergütung
+Festpreis: 84.000 € zzgl. Umsatzsteuer für die initiale Laufzeit,
+zahlbar in vier Quartalsraten zu je 21.000 €.
+
+§ 4 Wesentliche Pflichten
+- Bereitstellung eines technischen Ansprechpartners durch beide Seiten
+- Bereitstellung anonymisierter Maschinendaten durch die Auftraggeberin
+- Wöchentliches Status-Update durch die Auftragnehmerin
+- Quartalsweise Quality-Gate-Review
+
+§ 5 Datenschutz
+Die Auftragnehmerin verarbeitet Maschinendaten auf EU-resident
+Infrastruktur. Ein Auftragsverarbeitungsvertrag nach Art. 28 DSGVO
+ist beigefügt.
+
+§ 6 Gerichtsstand
+Erfüllungsort und Gerichtsstand ist Nürnberg.
+
+
+Schwäbisch Gmünd, 12.06.2026
+
+________________________      ________________________
+Dr. Petra Mayer               Tobias Oberrauch
+Maschinenfabrik Schreyer     audius SE

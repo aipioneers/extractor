@@ -1,0 +1,38 @@
+Senior Backend Engineer (m/w/d) — AI Platform
+
+Standort: Berlin oder Remote (DACH)
+Anstellungsart: Vollzeit, unbefristet
+Vergütung: 85.000 – 115.000 € + Equity
+
+Über uns
+Wir bauen die Vertical-AI-Plattform für den DACH-Mittelstand. Kleine Crew,
+große Kunden, EU-resident Infrastruktur. Du arbeitest direkt mit dem
+Founding-Team an der nächsten Generation unserer Multi-Agent-Architektur.
+
+Deine Aufgaben
+- Design und Implementierung unserer Agent-Orchestrierungs-API (Python, FastAPI)
+- Skalierung der Inference-Pipeline (vLLM auf Hetzner)
+- Mitgestaltung des Daten-Modells (PostgreSQL, pgvector)
+- Code-Reviews, Mentoring für 2 Junior-Engineers
+- On-Call-Rotation (alle 6 Wochen)
+
+Was du mitbringen solltest
+- 5+ Jahre Backend-Engineering in Python
+- Erfahrung mit LLM-Pipelines (LangGraph, OpenAI Agents SDK oder vergleichbar)
+- Solide PostgreSQL-Kenntnisse, idealerweise pgvector
+- Kubernetes auf Hyperscaler oder Bare-Metal
+- Verantwortungsbewusstsein: dein Code geht live, nicht in den Papierkorb
+
+Nice to have
+- Open-Source-Beiträge zu LLM-Tooling
+- Erfahrung mit EU-AI-Act-relevanter Compliance
+- Deutsch C1+
+
+Benefits
+- 30 Urlaubstage + Geburtstag frei
+- Remote-Budget 1.500 € einmalig
+- Jährliches Lernbudget 2.000 €
+- ESOP-Pool
+
+Bewerbung an: jobs@example.ai mit CV und 1-Pager warum du dabei sein willst.
+Ansprechpartner: Lena Hofmann

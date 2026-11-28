@@ -1,0 +1,41 @@
+BESTELLUNG
+
+Bestell-Nr.:    PO-2026-Q2-00412
+Bestelldatum:   14.05.2026
+Lieferdatum:    spätestens 28.05.2026
+
+Besteller:
+  Klinikum Nord gGmbH
+  Einkaufsabteilung — Sabine Wirtz
+  Tannenring 88, 22417 Hamburg
+  USt-IdNr.: DE998877665
+
+Lieferant:
+  MedTech Solutions AG
+  Kundennr. K-44218
+  Industriepark 12, 50769 Köln
+
+Lieferadresse:
+  Klinikum Nord, Wareneingang Haus 3, Tannenring 88, 22417 Hamburg
+
+─────────────────────────────────────────────────────────────
+Pos  Artikelnr.  Beschreibung                       Menge  Einzelpreis
+─────────────────────────────────────────────────────────────
+10   IV-3401     Infusionsständer fahrbar           20     147,80 €
+20   SP-9920     Spritzenpumpe Modell B 9000        5      1.295,00 €
+30   VB-2210     Verbandsbox Komplettset            150    34,90 €
+─────────────────────────────────────────────────────────────
+
+Nettowert:                                      14.666,00 €
+USt 7 %:                                         1.026,62 €
+Gesamtbetrag:                                   15.692,62 €
+
+Zahlungsbedingungen: 30 Tage netto, 2 % Skonto bei Zahlung binnen 14 Tagen
+Incoterms: DDP Lieferadresse
+
+Hinweise:
+- Bitte alle Positionen einzeln auf dem Lieferschein ausweisen.
+- Chargen-Nr. und Mindesthaltbarkeit für Verbandsbox angeben.
+
+Sabine Wirtz, Einkaufsabteilung
+einkauf@klinikum-nord-hh.de
